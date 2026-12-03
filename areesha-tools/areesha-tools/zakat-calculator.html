@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zakat Calculator — Calculate Your Zakat Online | Areesha Tools</title>
+  <meta name="description" content="Free Zakat calculator: enter your cash, gold, silver and other assets, check the nisab, and calculate your 2.5% Zakat payable in PKR.">
+  <meta property="og:title" content="Zakat Calculator — Nisab Check & 2.5% Zakat in PKR">
+  <meta property="og:description" content="Calculate your Zakat on cash, gold, silver and other assets with a simple nisab check based on today's gold rate.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Analytics (GA4) + Search Console verification -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K81MPGC44S"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-K81MPGC44S');
+  </script>
+  <meta name="google-site-verification" content="gTidCK6E6XlKqxOt1cxfpQYQI1GFnkEE0i9ZMda_iMc">
+  <link rel="canonical" href="https://areesha-tools.vercel.app/zakat-calculator.html">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <meta property="og:url" content="https://areesha-tools.vercel.app/zakat-calculator.html">
+  <meta property="og:image" content="https://areesha-tools.vercel.app/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://areesha-tools.vercel.app/og-image.png">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">A</span> Areesha Tools</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="whatsapp-link-generator.html">WhatsApp Tool</a>
+      <a href="seo-checker.html">SEO Checker</a>
+      <a href="qr-generator.html">QR Generator</a>
+      <a href="index.html#tools">All Tools</a>
+      <a href="pricing.html">Pricing</a>
+      <span class="pro-badge" id="at-pro-badge"></span>
+      <button class="btn small" id="at-unlock-link" type="button">Unlock Pro</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero reveal in">
+    <div class="container">
+  <p class="crumb"><a href="index.html">Home</a> › Zakat Calculator</p>
+      <span class="eyebrow">Free tool</span>
+  <h1>Zakat Calculator</h1>
+  <p class="lead">Add up your cash, gold, silver and other assets, check the nisab, and calculate your 2.5% Zakat.</p>
+    </div>
+  </section>
+  <div class="container">
+
+  <section class="toolbox" aria-label="Zakat calculator tool">
+    <h2>Calculate Your Zakat</h2>
+    <div class="field">
+      <label for="zak-cash">Cash &amp; bank balance (Rs.)</label>
+      <input type="number" id="zak-cash" placeholder="0" min="0" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label for="zak-gold">Value of gold you own (Rs.)</label>
+      <input type="number" id="zak-gold" placeholder="0" min="0" inputmode="numeric">
+      <p class="hint">Use today's value of your gold. Our <a href="gold-calculator.html">Gold Value Calculator</a> can work it out from the weight.</p>
+    </div>
+    <div class="field">
+      <label for="zak-silver">Value of silver you own (Rs.)</label>
+      <input type="number" id="zak-silver" placeholder="0" min="0" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label for="zak-other">Other zakatable assets (Rs.)</label>
+      <input type="number" id="zak-other" placeholder="0" min="0" inputmode="numeric">
+      <p class="hint">For example: business stock, money lent to others that you expect back, and rental income saved.</p>
+    </div>
+    <div class="field">
+      <label for="zak-liab">Liabilities — debts due now (Rs.)</label>
+      <input type="number" id="zak-liab" placeholder="0" min="0" inputmode="numeric">
+      <p class="hint">Amounts you owe and must pay — these are deducted before calculating.</p>
+    </div>
+    <div class="field">
+      <label for="zak-goldrate">Today's gold rate per tola (Rs.)</label>
+      <input type="number" id="zak-goldrate" placeholder="e.g. 380000" min="0" inputmode="numeric">
+      <p class="hint">Needed for the nisab check: nisab = the value of 7.5 tola of gold.</p>
+    </div>
+    <button class="btn" id="zak-calc" type="button">Calculate Zakat</button>
+    <p class="error" id="zak-error" role="alert"></p>
+    <div class="result" id="zak-result">
+      <h3>Your Zakat Breakdown</h3>
+      <table class="calc-table"><tbody id="zak-rows"></tbody></table>
+      <p class="link-output" id="zak-total"></p>
+    </div>
+    <p class="hint" style="margin-top:14px;">This calculator is a calculation aid to help you estimate — it is not a fatwa. For personal rulings, please consult a scholar you trust.</p>
+    <p class="usage-note" data-usage-note="zakat"></p>
+  </section>
+
+  <article class="article">
+    <h2>What Is a Zakat Calculator?</h2>
+    <p>Zakat is the obligatory charity of 2.5% that a Muslim pays each year on qualifying wealth. A Zakat calculator helps you add up your <strong>zakatable assets</strong> — cash, bank savings, gold, silver, business stock and money owed to you — subtract what you owe, and check the total against the <strong>nisab</strong>, the minimum wealth at which Zakat becomes due. If your net wealth is at or above the nisab and you have held it for one lunar year, Zakat of 2.5% is payable on the full net amount.</p>
+
+    <h2>What Is the Nisab?</h2>
+    <p>The nisab was set as the value of <strong>7.5 tola of gold</strong> (87.48 grams) or <strong>52.5 tola of silver</strong> (612.36 grams). Because gold and silver prices change daily, the nisab in rupees changes too. This calculator uses the gold nisab: enter today's gold rate per tola and it multiplies it by 7.5. Many scholars recommend using the silver nisab — which is lower — when deciding whether Zakat is due on cash savings, as that benefits the poor more; the guide note below the calculator explains why personal advice matters for such questions.</p>
+
+    <h2>How to Use This Calculator</h2>
+    <ol>
+      <li><strong>List your assets</strong> — cash at home and in bank accounts, the current value of your gold and silver, business stock and other zakatable assets.</li>
+      <li><strong>Subtract your liabilities</strong> — debts and bills that are due now.</li>
+      <li><strong>Enter today's gold rate per tola</strong> for the nisab check, then click <strong>Calculate Zakat</strong> to see whether Zakat is due and how much it is.</li>
+    </ol>
+    <p>Your house, car, furniture and personal-use items are not zakatable. Zakat is normally calculated on the same date each Hijri year, so your wealth has completed one lunar year (hawl) above the nisab.</p>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Is Zakat due on my salary every month?</summary>
+        <p>No. Zakat is calculated once a year on the wealth you hold on your Zakat date — savings, gold and assets — not on each month's salary as it arrives.</p>
+      </details>
+      <details>
+        <summary>What if my wealth is below the nisab?</summary>
+        <p>Then Zakat is not obligatory for you this year. Voluntary charity (sadaqah) is always open to everyone, at any amount.</p>
+      </details>
+      <details>
+        <summary>Should I use the gold or silver nisab?</summary>
+        <p>Schools of thought differ, and many scholars advise the silver nisab for cash because it is lower and more people qualify to give. This calculator shows the gold nisab (7.5 tola). For a ruling for your own situation, please ask a scholar you trust — this tool only helps with the arithmetic.</p>
+      </details>
+    </div>
+  </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Areesha Tools</h4>
+        <p>Free online tools for Pakistani businesses — by Areesha Fatima.</p>
+        <p>WhatsApp: <a href="https://wa.me/923214930875">0321 4930875</a></p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="whatsapp-link-generator.html">WhatsApp Link Generator</a></li>
+          <li><a href="seo-checker.html">Website SEO Checker</a></li>
+          <li><a href="qr-generator.html">QR Code Generator</a></li>
+          <li><a href="invoice-generator.html">Invoice Generator</a></li>
+          <li><a href="review-link-generator.html">Google Review Link Generator</a></li>
+          <li><a href="ad-headline-generator.html">Ad Headline Generator</a></li>
+          <li><a href="image-compressor.html">Image Compressor</a></li>
+          <li><a href="hashtag-generator.html">Hashtag Generator</a></li>
+          <li><a href="utm-builder.html">UTM Link Builder</a></li>
+          <li><a href="bijli-bill-calculator.html">Bijli Bill Calculator</a></li>
+          <li><a href="income-tax-calculator.html">Income Tax Calculator</a></li>
+          <li><a href="zakat-calculator.html">Zakat Calculator</a></li>
+          <li><a href="islamic-date-converter.html">Islamic Date Converter</a></li>
+          <li><a href="gold-calculator.html">Gold Value Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">© 2026 Areesha Tools by Areesha Fatima. Made for Pakistani businesses.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

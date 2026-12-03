@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bijli Bill Calculator — Electricity Bill Estimator Pakistan | Areesha Tools</title>
+  <meta name="description" content="Free bijli bill calculator for Pakistan: enter your units and estimate your monthly electricity bill with the current NEPRA domestic slab rates, fixed charges, GST and TV fee.">
+  <meta property="og:title" content="Bijli Bill Calculator — Electricity Bill Estimator Pakistan">
+  <meta property="og:description" content="Estimate your monthly electricity bill from units with the current NEPRA slab rates. Works for LESCO, MEPCO, IESCO, K-Electric and all companies.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Analytics (GA4) + Search Console verification -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K81MPGC44S"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-K81MPGC44S');
+  </script>
+  <meta name="google-site-verification" content="gTidCK6E6XlKqxOt1cxfpQYQI1GFnkEE0i9ZMda_iMc">
+  <link rel="canonical" href="https://areesha-tools.vercel.app/bijli-bill-calculator.html">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <meta property="og:url" content="https://areesha-tools.vercel.app/bijli-bill-calculator.html">
+  <meta property="og:image" content="https://areesha-tools.vercel.app/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://areesha-tools.vercel.app/og-image.png">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">A</span> Areesha Tools</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="whatsapp-link-generator.html">WhatsApp Tool</a>
+      <a href="seo-checker.html">SEO Checker</a>
+      <a href="qr-generator.html">QR Generator</a>
+      <a href="index.html#tools">All Tools</a>
+      <a href="pricing.html">Pricing</a>
+      <span class="pro-badge" id="at-pro-badge"></span>
+      <button class="btn small" id="at-unlock-link" type="button">Unlock Pro</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero reveal in">
+    <div class="container">
+  <p class="crumb"><a href="index.html">Home</a> › Bijli Bill Calculator</p>
+      <span class="eyebrow">Free tool</span>
+  <h1>Bijli Bill Calculator</h1>
+  <p class="lead">Enter your units and estimate this month's electricity bill — current NEPRA rates for homes across Pakistan.</p>
+    </div>
+  </section>
+  <div class="container">
+
+  <!-- Tariff source: NEPRA uniform domestic tariff notified in S.R.O. 279(I)/2026
+       (Ministry of Energy, effective 12 February 2026). Slab rates cross-checked
+       3 December 2026 against pakhisaab.com, medio.pk and janopk.com LESCO/MEPCO
+       calculator pages, which all publish the same S.R.O. 279(I)/2026 table. -->
+  <section class="toolbox" aria-label="Bijli bill calculator tool">
+    <h2>Estimate Your Bill</h2>
+    <div class="field">
+      <label for="bij-units">Units used this month (kWh)</label>
+      <input type="number" id="bij-units" placeholder="e.g. 250" min="0" inputmode="numeric">
+      <p class="hint">Your units are printed on your bill, or subtract last month's meter reading from this month's.</p>
+    </div>
+    <div class="field">
+      <label for="bij-type">Consumer type</label>
+      <select id="bij-type">
+        <option value="unprotected" selected>Unprotected (most homes)</option>
+        <option value="protected">Protected (200 units or less every month)</option>
+        <option value="lifeline">Lifeline (100 units or less)</option>
+      </select>
+      <p class="hint">Most households are unprotected. Protected and lifeline rates only apply if your usage stays within their limits month after month.</p>
+    </div>
+    <div class="field">
+      <label for="bij-load">Sanctioned load (kW)</label>
+      <input type="number" id="bij-load" value="1" min="1" step="0.5" inputmode="decimal">
+      <p class="hint">Printed on your bill. The fixed charge is per kW of sanctioned load — most homes are 1–5 kW.</p>
+    </div>
+    <button class="btn" id="bij-calc" type="button">Calculate My Bill</button>
+    <p class="error" id="bij-error" role="alert"></p>
+    <div class="result" id="bij-result">
+      <h3>Your Estimated Bill</h3>
+      <table class="calc-table"><tbody id="bij-rows"></tbody></table>
+      <p class="link-output" id="bij-total"></p>
+      <p class="hint" id="bij-note"></p>
+    </div>
+    <p class="hint" style="margin-top:14px;">Rates updated: February 2026 (NEPRA uniform domestic tariff, S.R.O. 279(I)/2026). This is an estimate — asal bill mukhtalif ho sakta hai (your actual bill may differ). Fuel Price Adjustment and quarterly adjustments change every month and are not included.</p>
+    <p class="usage-note" data-usage-note="bijli-bill"></p>
+  </section>
+
+  <article class="article">
+    <h2>What Is a Bijli Bill Calculator?</h2>
+    <p>A bijli bill calculator estimates your monthly electricity bill from the number of units (kWh) you consumed. In Pakistan, domestic electricity is priced in <strong>slabs</strong>: the more units you use in a month, the higher the rate you pay. NEPRA sets one uniform residential tariff for the whole country, so the same rates apply whether your company is LESCO, MEPCO, IESCO, FESCO, GEPCO, PESCO, HESCO, SEPCO, QESCO or K-Electric. This calculator uses the tariff notified in February 2026 (S.R.O. 279(I)/2026) and adds the fixed charge, 18% GST and the Rs. 35 TV fee.</p>
+
+    <h2>How Slab Rates Work — Protected vs Unprotected</h2>
+    <p>For <strong>unprotected</strong> consumers (most homes), the slab your total units fall into sets the rate for <em>every</em> unit. At 250 units, for example, all 250 units are charged at Rs. 33.10 — not just the units above 200. That is why crossing into the next slab by even one unit can jump your bill noticeably. Unprotected rates run from Rs. 22.44 per unit (up to 100 units) to Rs. 47.20 per unit (above 700 units).</p>
+    <p><strong>Protected</strong> consumers — households that stay at or below 200 units for six consecutive months — pay progressively: the first 100 units at Rs. 10.54 and the next 100 at Rs. 13.01. <strong>Lifeline</strong> consumers using up to 100 units pay Rs. 3.95 per unit for the first 50 units and Rs. 7.74 after that, with no fixed charge.</p>
+
+    <h2>How to Use This Calculator</h2>
+    <ol>
+      <li><strong>Find your units</strong> — they are printed on last month's bill, or read your meter twice, one month apart, and subtract.</li>
+      <li><strong>Pick your consumer type</strong> — unprotected for most homes; protected or lifeline only if you qualify every month.</li>
+      <li><strong>Enter your sanctioned load</strong> from your bill (used for the fixed charge), then click <strong>Calculate My Bill</strong> to see a full breakdown.</li>
+    </ol>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Why is my actual bill different from this estimate?</summary>
+        <p>Two charges change every month and are not included here: the Fuel Price Adjustment (FPA) and the quarterly tariff adjustment. Your bill may also include arrears, a late-payment surcharge, or meter rent. This estimate covers the energy charge, fixed charge, GST and TV fee so you can plan your budget — your DISCO's printed bill is always the final figure.</p>
+      </details>
+      <details>
+        <summary>Am I a protected consumer?</summary>
+        <p>You become protected if your usage stays at or below 200 units for six consecutive months. One heavy month above 200 units moves you back to unprotected rates, which is why keeping summer usage under control matters so much.</p>
+      </details>
+      <details>
+        <summary>How can I reduce my electricity bill?</summary>
+        <p>Watch the slab boundaries — staying just under 200, 300 or 400 units keeps every unit cheaper. Run heavy appliances (iron, motor, AC) thoughtfully, switch to LED lighting and inverter fans, and check your meter reading against the bill each month so billing errors are caught early.</p>
+      </details>
+    </div>
+  </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Areesha Tools</h4>
+        <p>Free online tools for Pakistani businesses — by Areesha Fatima.</p>
+        <p>WhatsApp: <a href="https://wa.me/923214930875">0321 4930875</a></p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="whatsapp-link-generator.html">WhatsApp Link Generator</a></li>
+          <li><a href="seo-checker.html">Website SEO Checker</a></li>
+          <li><a href="qr-generator.html">QR Code Generator</a></li>
+          <li><a href="invoice-generator.html">Invoice Generator</a></li>
+          <li><a href="review-link-generator.html">Google Review Link Generator</a></li>
+          <li><a href="ad-headline-generator.html">Ad Headline Generator</a></li>
+          <li><a href="image-compressor.html">Image Compressor</a></li>
+          <li><a href="hashtag-generator.html">Hashtag Generator</a></li>
+          <li><a href="utm-builder.html">UTM Link Builder</a></li>
+          <li><a href="bijli-bill-calculator.html">Bijli Bill Calculator</a></li>
+          <li><a href="income-tax-calculator.html">Income Tax Calculator</a></li>
+          <li><a href="zakat-calculator.html">Zakat Calculator</a></li>
+          <li><a href="islamic-date-converter.html">Islamic Date Converter</a></li>
+          <li><a href="gold-calculator.html">Gold Value Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">© 2026 Areesha Tools by Areesha Fatima. Made for Pakistani businesses.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Income Tax Calculator Pakistan 2025-26 — Salaried | Areesha Tools</title>
+  <meta name="description" content="Free Pakistan income tax calculator for salaried persons, Tax Year 2025-26: enter your monthly salary and see your annual tax, monthly deduction, take-home pay and effective rate.">
+  <meta property="og:title" content="Income Tax Calculator Pakistan — Salaried, Tax Year 2025-26">
+  <meta property="og:description" content="How much tax is deducted from your salary? Enter your monthly salary and get your tax, take-home pay and effective rate instantly.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Analytics (GA4) + Search Console verification -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K81MPGC44S"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-K81MPGC44S');
+  </script>
+  <meta name="google-site-verification" content="gTidCK6E6XlKqxOt1cxfpQYQI1GFnkEE0i9ZMda_iMc">
+  <link rel="canonical" href="https://areesha-tools.vercel.app/income-tax-calculator.html">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <meta property="og:url" content="https://areesha-tools.vercel.app/income-tax-calculator.html">
+  <meta property="og:image" content="https://areesha-tools.vercel.app/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://areesha-tools.vercel.app/og-image.png">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">A</span> Areesha Tools</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="whatsapp-link-generator.html">WhatsApp Tool</a>
+      <a href="seo-checker.html">SEO Checker</a>
+      <a href="qr-generator.html">QR Generator</a>
+      <a href="index.html#tools">All Tools</a>
+      <a href="pricing.html">Pricing</a>
+      <span class="pro-badge" id="at-pro-badge"></span>
+      <button class="btn small" id="at-unlock-link" type="button">Unlock Pro</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero reveal in">
+    <div class="container">
+  <p class="crumb"><a href="index.html">Home</a> › Income Tax Calculator</p>
+      <span class="eyebrow">Free tool</span>
+  <h1>Income Tax Calculator</h1>
+  <p class="lead">Salaried income tax for Tax Year 2025-26 — see your monthly tax deduction and take-home pay.</p>
+    </div>
+  </section>
+  <div class="container">
+
+  <section class="toolbox" aria-label="Income tax calculator tool">
+    <h2>Calculate Your Tax</h2>
+    <div class="field">
+      <label for="tax-salary">Monthly salary (before tax, Rs.)</label>
+      <input type="number" id="tax-salary" placeholder="e.g. 150000" min="0" inputmode="numeric">
+      <p class="hint">Enter your gross monthly salary — the amount before any tax deduction.</p>
+    </div>
+    <button class="btn" id="tax-calc" type="button">Calculate Tax</button>
+    <p class="error" id="tax-error" role="alert"></p>
+    <div class="result" id="tax-result">
+      <h3>Your Tax Breakdown</h3>
+      <table class="calc-table"><tbody id="tax-rows"></tbody></table>
+      <p class="link-output" id="tax-total"></p>
+    </div>
+    <p class="hint" style="margin-top:14px;">For salaried individuals only — Tax Year 2025-26 slabs. Estimate only: your employer's payroll may treat allowances, bonuses and benefits differently.</p>
+    <p class="usage-note" data-usage-note="income-tax"></p>
+  </section>
+
+  <article class="article">
+    <h2>What Is an Income Tax Calculator?</h2>
+    <p>An income tax calculator works out how much tax will be deducted from your salary under the FBR slabs for the current tax year. In Pakistan, salaried tax is calculated on your <strong>annual</strong> income, then divided by 12 and deducted by your employer every month. Enter your monthly salary above and this tool annualises it, applies the Tax Year 2025-26 slabs, and shows your annual tax, monthly deduction, take-home pay and effective tax rate.</p>
+
+    <h2>Salaried Tax Slabs — Tax Year 2025-26</h2>
+    <ul>
+      <li><strong>Up to Rs. 600,000/year:</strong> no tax (0%)</li>
+      <li><strong>Rs. 600,001 – 1,200,000:</strong> 1% of the amount above Rs. 600,000</li>
+      <li><strong>Rs. 1,200,001 – 2,200,000:</strong> Rs. 6,000 + 11% of the amount above Rs. 1,200,000</li>
+      <li><strong>Rs. 2,200,001 – 3,200,000:</strong> Rs. 116,000 + 23% of the amount above Rs. 2,200,000</li>
+      <li><strong>Rs. 3,200,001 – 4,100,000:</strong> Rs. 346,000 + 30% of the amount above Rs. 3,200,000</li>
+      <li><strong>Above Rs. 4,100,000:</strong> Rs. 616,000 + 35% of the amount above Rs. 4,100,000</li>
+    </ul>
+    <p>If your annual income exceeds Rs. 10,000,000, a <strong>9% surcharge</strong> is added to the tax — this calculator includes it automatically and shows it in the breakdown.</p>
+
+    <h2>How to Use This Calculator</h2>
+    <ol>
+      <li><strong>Enter your gross monthly salary</strong> — the full amount before tax, not the amount that lands in your bank.</li>
+      <li><strong>Click Calculate Tax</strong> to see the full-year picture: annual tax, monthly deduction and take-home pay.</li>
+      <li><strong>Compare with your payslip</strong> — if your employer's deduction looks very different, allowances or a mid-year salary change are usually the reason.</li>
+    </ol>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Is this calculator for freelancers or business income?</summary>
+        <p>No — it uses the salaried slabs only. Freelancers, traders and business owners are taxed under different rules and rates, and should use those slabs or consult a tax advisor.</p>
+      </details>
+      <details>
+        <summary>Why does my employer deduct a different amount?</summary>
+        <p>Employers adjust for taxable allowances, bonuses, provident fund and any tax credits, and deductions are often averaged after a salary increase. Small differences are normal; large ones are worth asking payroll about.</p>
+      </details>
+      <details>
+        <summary>Do I still need to file a tax return?</summary>
+        <p>Yes. Salary tax deducted by your employer does not replace your annual FBR return. Filing keeps you on the Active Taxpayer List, which also lowers many withholding taxes on banking, vehicles and property.</p>
+      </details>
+    </div>
+  </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Areesha Tools</h4>
+        <p>Free online tools for Pakistani businesses — by Areesha Fatima.</p>
+        <p>WhatsApp: <a href="https://wa.me/923214930875">0321 4930875</a></p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="whatsapp-link-generator.html">WhatsApp Link Generator</a></li>
+          <li><a href="seo-checker.html">Website SEO Checker</a></li>
+          <li><a href="qr-generator.html">QR Code Generator</a></li>
+          <li><a href="invoice-generator.html">Invoice Generator</a></li>
+          <li><a href="review-link-generator.html">Google Review Link Generator</a></li>
+          <li><a href="ad-headline-generator.html">Ad Headline Generator</a></li>
+          <li><a href="image-compressor.html">Image Compressor</a></li>
+          <li><a href="hashtag-generator.html">Hashtag Generator</a></li>
+          <li><a href="utm-builder.html">UTM Link Builder</a></li>
+          <li><a href="bijli-bill-calculator.html">Bijli Bill Calculator</a></li>
+          <li><a href="income-tax-calculator.html">Income Tax Calculator</a></li>
+          <li><a href="zakat-calculator.html">Zakat Calculator</a></li>
+          <li><a href="islamic-date-converter.html">Islamic Date Converter</a></li>
+          <li><a href="gold-calculator.html">Gold Value Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">© 2026 Areesha Tools by Areesha Fatima. Made for Pakistani businesses.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

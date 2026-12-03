@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gold Value Calculator — Gold Price by Tola &amp; Gram | Areesha Tools</title>
+  <meta name="description" content="Free gold value calculator for Pakistan: enter today's gold rate per tola and your gold's weight in tola or grams to find its total value in PKR.">
+  <meta property="og:title" content="Gold Value Calculator — Value by Tola & Gram">
+  <meta property="og:description" content="What is your gold worth today? Enter the rate per tola and the weight to get the total value instantly.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Analytics (GA4) + Search Console verification -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K81MPGC44S"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-K81MPGC44S');
+  </script>
+  <meta name="google-site-verification" content="gTidCK6E6XlKqxOt1cxfpQYQI1GFnkEE0i9ZMda_iMc">
+  <link rel="canonical" href="https://areesha-tools.vercel.app/gold-calculator.html">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <meta property="og:url" content="https://areesha-tools.vercel.app/gold-calculator.html">
+  <meta property="og:image" content="https://areesha-tools.vercel.app/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://areesha-tools.vercel.app/og-image.png">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">A</span> Areesha Tools</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="whatsapp-link-generator.html">WhatsApp Tool</a>
+      <a href="seo-checker.html">SEO Checker</a>
+      <a href="qr-generator.html">QR Generator</a>
+      <a href="index.html#tools">All Tools</a>
+      <a href="pricing.html">Pricing</a>
+      <span class="pro-badge" id="at-pro-badge"></span>
+      <button class="btn small" id="at-unlock-link" type="button">Unlock Pro</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero reveal in">
+    <div class="container">
+  <p class="crumb"><a href="index.html">Home</a> › Gold Value Calculator</p>
+      <span class="eyebrow">Free tool</span>
+  <h1>Gold Value Calculator</h1>
+  <p class="lead">Enter today's rate per tola and your gold's weight — find out what your gold is worth.</p>
+    </div>
+  </section>
+  <div class="container">
+
+  <section class="toolbox" aria-label="Gold value calculator tool">
+    <h2>Calculate Gold Value</h2>
+    <div class="field">
+      <label for="gold-rate">Today's gold rate per tola (Rs.)</label>
+      <input type="number" id="gold-rate" placeholder="e.g. 380000" min="0" inputmode="numeric">
+      <p class="hint">Gold rates change daily and differ by purity (24K, 22K). Check today's rate from your jeweller or a rates page, then enter it here — this tool does not fetch live rates.</p>
+    </div>
+    <div class="field">
+      <label for="gold-weight">Weight of your gold</label>
+      <input type="number" id="gold-weight" placeholder="e.g. 2.5" min="0" step="any" inputmode="decimal">
+    </div>
+    <div class="field">
+      <label for="gold-unit">Weight unit</label>
+      <select id="gold-unit">
+        <option value="tola" selected>Tola</option>
+        <option value="gram">Grams</option>
+      </select>
+      <p class="hint">1 tola = 11.664 grams.</p>
+    </div>
+    <button class="btn" id="gold-calc" type="button">Calculate Value</button>
+    <p class="error" id="gold-error" role="alert"></p>
+    <div class="result" id="gold-result">
+      <h3>Your Gold's Value</h3>
+      <table class="calc-table"><tbody id="gold-rows"></tbody></table>
+      <p class="link-output" id="gold-total"></p>
+    </div>
+    <p class="usage-note" data-usage-note="gold-calc"></p>
+  </section>
+
+  <article class="article">
+    <h2>What Is a Gold Value Calculator?</h2>
+    <p>A gold value calculator tells you what a piece of gold is worth at today's market rate. In Pakistan, gold is priced <strong>per tola</strong> (1 tola = 11.664 grams), and the rate changes every day with the international market and the rupee. Whether you are valuing jewellery before selling it, dividing an inheritance, or working out the gold portion of your Zakat, the maths is the same: weight in tola × today's rate per tola. This calculator does it instantly for weights in tola or grams — you simply enter the current rate yourself, so the result always uses the rate you trust.</p>
+
+    <h2>How to Use This Calculator</h2>
+    <ol>
+      <li><strong>Find today's rate per tola</strong> for the purity of your gold — 24K (pure), 22K or 21K jewellery rates are all quoted separately in the market.</li>
+      <li><strong>Enter the weight</strong> of your gold in tola or grams (your jeweller's receipt or a small scale will tell you).</li>
+      <li><strong>Click Calculate Value</strong> to see the total value, with the weight shown in both tola and grams.</li>
+    </ol>
+
+    <h2>Good to Know Before You Sell</h2>
+    <p>The calculator gives the <strong>metal value</strong> of your gold. When you sell jewellery to a shop, the amount offered is usually lower: making charges are not recovered, stones and polish are excluded, and shops may deduct a percentage for melting and purity testing. Rates also differ slightly between cities and between buying and selling. Use this value as your reference point so you can negotiate with confidence — and if you are calculating Zakat on gold, our <a href="zakat-calculator.html">Zakat Calculator</a> can take this value further.</p>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Why doesn't this tool show today's rate automatically?</summary>
+        <p>Gold rates in Pakistan are set daily by local sarafa markets and vary by city and purity. Rather than show a rate that might be stale or for the wrong purity, this tool uses the rate you enter — the one your own jeweller is quoting today.</p>
+      </details>
+      <details>
+        <summary>How many grams are in one tola?</summary>
+        <p>One tola equals 11.664 grams. So 10 grams is about 0.857 tola, and this calculator converts between the two automatically.</p>
+      </details>
+      <details>
+        <summary>Does purity (karat) change the value?</summary>
+        <p>Yes. A tola of 24K gold is worth more than a tola of 22K because it contains more pure gold. Always use the rate quoted for the same purity as your gold — your jeweller can tell you the karat of a piece.</p>
+      </details>
+    </div>
+  </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Areesha Tools</h4>
+        <p>Free online tools for Pakistani businesses — by Areesha Fatima.</p>
+        <p>WhatsApp: <a href="https://wa.me/923214930875">0321 4930875</a></p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="whatsapp-link-generator.html">WhatsApp Link Generator</a></li>
+          <li><a href="seo-checker.html">Website SEO Checker</a></li>
+          <li><a href="qr-generator.html">QR Code Generator</a></li>
+          <li><a href="invoice-generator.html">Invoice Generator</a></li>
+          <li><a href="review-link-generator.html">Google Review Link Generator</a></li>
+          <li><a href="ad-headline-generator.html">Ad Headline Generator</a></li>
+          <li><a href="image-compressor.html">Image Compressor</a></li>
+          <li><a href="hashtag-generator.html">Hashtag Generator</a></li>
+          <li><a href="utm-builder.html">UTM Link Builder</a></li>
+          <li><a href="bijli-bill-calculator.html">Bijli Bill Calculator</a></li>
+          <li><a href="income-tax-calculator.html">Income Tax Calculator</a></li>
+          <li><a href="zakat-calculator.html">Zakat Calculator</a></li>
+          <li><a href="islamic-date-converter.html">Islamic Date Converter</a></li>
+          <li><a href="gold-calculator.html">Gold Value Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">© 2026 Areesha Tools by Areesha Fatima. Made for Pakistani businesses.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -23,7 +23,12 @@
     { id: "ad-headline", name: "Ad Headline Generator",        icon: "\uD83D\uDCE2", page: "ad-headline-generator.html",   blurb: "High-converting ad headlines in English + Roman Urdu." },
     { id: "img-compress",name: "Image Compressor",             icon: "\uD83D\uDDDC", page: "image-compressor.html",        blurb: "Shrink photo size without losing quality." },
     { id: "hashtag",     name: "Hashtag Generator",            icon: "#\uFE0F\u20E3", page: "hashtag-generator.html",      blurb: "Ready-made hashtag sets for every niche." },
-    { id: "utm",         name: "UTM Link Builder",             icon: "\uD83D\uDD17", page: "utm-builder.html",             blurb: "Trackable campaign links in seconds." }
+    { id: "utm",         name: "UTM Link Builder",             icon: "\uD83D\uDD17", page: "utm-builder.html",             blurb: "Trackable campaign links in seconds." },
+    { id: "bijli-bill",  name: "Bijli Bill Calculator",        icon: "\u26A1",       page: "bijli-bill-calculator.html",   blurb: "Estimate your electricity bill from units." },
+    { id: "income-tax",  name: "Income Tax Calculator",        icon: "\uD83D\uDCB0", page: "income-tax-calculator.html",   blurb: "Salaried income tax — Tax Year 2025-26." },
+    { id: "zakat",       name: "Zakat Calculator",             icon: "\uD83C\uDF19", page: "zakat-calculator.html",        blurb: "2.5% Zakat on cash, gold, silver & assets." },
+    { id: "hijri-date",  name: "Islamic Date Converter",       icon: "\uD83D\uDCC5", page: "islamic-date-converter.html",  blurb: "Convert Gregorian dates to Hijri and back." },
+    { id: "gold-calc",   name: "Gold Value Calculator",        icon: "\uD83E\uDD47", page: "gold-calculator.html",         blurb: "Value your gold by tola or grams." }
   ];
   function toolById(id) {
     for (var i = 0; i < AT_TOOLS.length; i++) if (AT_TOOLS[i].id === id) return AT_TOOLS[i];
@@ -726,6 +731,298 @@
     });
   }
 
+  /* ---------- shared money formatting ---------- */
+  function fmtRs(n) { return "Rs. " + Math.round(n).toLocaleString("en-US"); }
+
+  /* ---------- Bijli (electricity) bill calculator ----------
+     Domestic tariff: NEPRA uniform tariff, S.R.O. 279(I)/2026 (effective 12 Feb 2026).
+     Unprotected: the slab your total units fall in sets the rate for ALL units.
+     Protected: progressive — first 100 @ 10.54, next 100 @ 13.01 (max 200 units).
+     Lifeline: 1-50 @ 3.95, 51-100 @ 7.74, no fixed charge, minimum bill Rs. 75.
+     Plus: fixed charge per kW of sanctioned load, 18% GST, Rs. 35 TV fee.
+     Fuel Price Adjustment / quarterly adjustments change monthly and are NOT included. */
+  function initBijliTool() {
+    var btn = document.getElementById("bij-calc");
+    if (!btn) return;
+    var UNPROTECTED = [ // [maxUnits, ratePerUnit, fixedChargePerKw]
+      [100, 22.44, 275], [200, 28.91, 300], [300, 33.10, 350], [400, 36.46, 400],
+      [500, 38.95, 500], [600, 40.22, 675], [700, 41.85, 675], [Infinity, 47.20, 675]
+    ];
+    btn.addEventListener("click", function () {
+      if (!checkAccess("bijli-bill")) return;
+      var units = parseFloat(document.getElementById("bij-units").value);
+      var type = document.getElementById("bij-type").value;
+      var load = parseFloat(document.getElementById("bij-load").value);
+      if (isNaN(load) || load <= 0) load = 1;
+      var errEl = document.getElementById("bij-error");
+      if (isNaN(units) || units < 0) {
+        errEl.textContent = "Please enter the units (kWh) you used this month.";
+        errEl.classList.add("show");
+        return;
+      }
+      errEl.classList.remove("show");
+      var rows = [];
+      var energy = 0, fixed = 0, note = "";
+      function unprotected() {
+        for (var i = 0; i < UNPROTECTED.length; i++) {
+          if (units <= UNPROTECTED[i][0]) {
+            energy = units * UNPROTECTED[i][1];
+            fixed = UNPROTECTED[i][2] * load;
+            rows.push(["Energy charge — " + units + " units @ Rs. " + UNPROTECTED[i][1].toFixed(2) + "/unit", energy]);
+            return;
+          }
+        }
+      }
+      if (type === "protected" && units <= 200) {
+        var first = Math.min(units, 100), rest = Math.max(0, units - 100);
+        energy = first * 10.54 + rest * 13.01;
+        fixed = (units <= 100 ? 200 : 300) * load;
+        rows.push(["Energy — first " + first + " units @ Rs. 10.54", first * 10.54]);
+        if (rest > 0) rows.push(["Energy — next " + rest + " units @ Rs. 13.01", rest * 13.01]);
+      } else if (type === "lifeline" && units <= 100) {
+        var lfirst = Math.min(units, 50), lrest = Math.max(0, units - 50);
+        energy = lfirst * 3.95 + lrest * 7.74;
+        rows.push(["Energy — first " + lfirst + " units @ Rs. 3.95", lfirst * 3.95]);
+        if (lrest > 0) rows.push(["Energy — next " + lrest + " units @ Rs. 7.74", lrest * 7.74]);
+      } else {
+        if (type === "protected") note = "Note: Protected rates apply only up to 200 units a month, so the unprotected rates were used for this estimate.";
+        if (type === "lifeline") note = "Note: Lifeline rates apply only up to 100 units a month, so the unprotected rates were used for this estimate.";
+        unprotected();
+      }
+      if (fixed > 0) rows.push(["Fixed charge — " + load + " kW sanctioned load", fixed]);
+      var subtotal = energy + fixed;
+      var gst = subtotal * 0.18;
+      rows.push(["GST (18%)", gst]);
+      rows.push(["TV fee", 35]);
+      var total = subtotal + gst + 35;
+      if (type === "lifeline" && units <= 100 && total < 75) {
+        rows.push(["Minimum bill adjustment", 75 - total]);
+        total = 75;
+      }
+      var tbody = document.getElementById("bij-rows");
+      tbody.innerHTML = "";
+      rows.forEach(function (r) {
+        var tr = document.createElement("tr");
+        var td1 = document.createElement("td"); td1.textContent = r[0];
+        var td2 = document.createElement("td"); td2.textContent = fmtRs(r[1]);
+        tr.appendChild(td1); tr.appendChild(td2); tbody.appendChild(tr);
+      });
+      document.getElementById("bij-total").textContent = "Estimated bill: " + fmtRs(total);
+      var noteEl = document.getElementById("bij-note");
+      noteEl.textContent = note;
+      noteEl.style.display = note ? "" : "none";
+      document.getElementById("bij-result").classList.add("show");
+      consumeUse("bijli-bill");
+    });
+  }
+
+  /* ---------- Income tax calculator (salaried, Tax Year 2025-26) ---------- */
+  function initTaxTool() {
+    var btn = document.getElementById("tax-calc");
+    if (!btn) return;
+    var SLABS = [ // [upperLimit, rateOnExcess, fixedAmount, previousLimit]
+      [600000, 0, 0, 0],
+      [1200000, 0.01, 0, 600000],
+      [2200000, 0.11, 6000, 1200000],
+      [3200000, 0.23, 116000, 2200000],
+      [4100000, 0.30, 346000, 3200000],
+      [Infinity, 0.35, 616000, 4100000]
+    ];
+    btn.addEventListener("click", function () {
+      if (!checkAccess("income-tax")) return;
+      var salary = parseFloat(document.getElementById("tax-salary").value);
+      var errEl = document.getElementById("tax-error");
+      if (isNaN(salary) || salary <= 0) {
+        errEl.textContent = "Please enter your monthly salary (before tax).";
+        errEl.classList.add("show");
+        return;
+      }
+      errEl.classList.remove("show");
+      var annual = salary * 12;
+      var tax = 0;
+      for (var i = 0; i < SLABS.length; i++) {
+        if (annual <= SLABS[i][0]) {
+          tax = SLABS[i][2] + SLABS[i][1] * (annual - SLABS[i][3]);
+          break;
+        }
+      }
+      var surcharge = 0;
+      if (annual > 10000000) { surcharge = tax * 0.09; tax += surcharge; }
+      var rows = [
+        ["Annual salary", annual],
+        ["Annual income tax" + (surcharge > 0 ? " (incl. 9% surcharge of " + fmtRs(surcharge) + ")" : ""), tax],
+        ["Monthly tax deduction", tax / 12],
+        ["Monthly take-home pay", salary - tax / 12],
+        ["Effective tax rate", null]
+      ];
+      var tbody = document.getElementById("tax-rows");
+      tbody.innerHTML = "";
+      rows.forEach(function (r) {
+        var tr = document.createElement("tr");
+        var td1 = document.createElement("td"); td1.textContent = r[0];
+        var td2 = document.createElement("td");
+        td2.textContent = r[1] === null ? (annual > 0 ? (tax / annual * 100).toFixed(2) + "%" : "0%") : fmtRs(r[1]);
+        tr.appendChild(td1); tr.appendChild(td2); tbody.appendChild(tr);
+      });
+      document.getElementById("tax-total").textContent = "Monthly take-home: " + fmtRs(salary - tax / 12);
+      document.getElementById("tax-result").classList.add("show");
+      consumeUse("income-tax");
+    });
+  }
+
+  /* ---------- Zakat calculator ---------- */
+  function initZakatTool() {
+    var btn = document.getElementById("zak-calc");
+    if (!btn) return;
+    function val(id) {
+      var v = parseFloat(document.getElementById(id).value);
+      return isNaN(v) || v < 0 ? 0 : v;
+    }
+    btn.addEventListener("click", function () {
+      if (!checkAccess("zakat")) return;
+      var errEl = document.getElementById("zak-error");
+      var goldRate = val("zak-goldrate");
+      if (goldRate <= 0) {
+        errEl.textContent = "Please enter today's gold rate per tola — it is needed for the nisab check.";
+        errEl.classList.add("show");
+        return;
+      }
+      errEl.classList.remove("show");
+      var cash = val("zak-cash"), gold = val("zak-gold"), silver = val("zak-silver"),
+          other = val("zak-other"), liab = val("zak-liab");
+      var totalAssets = cash + gold + silver + other;
+      var net = Math.max(0, totalAssets - liab);
+      var nisab = 7.5 * goldRate; // nisab = value of 7.5 tola gold
+      var due = net >= nisab;
+      var zakat = due ? net * 0.025 : 0;
+      var rows = [
+        ["Total zakatable assets", totalAssets],
+        ["Less: liabilities / debts due", liab],
+        ["Net zakatable wealth", net],
+        ["Nisab (7.5 tola gold @ " + fmtRs(goldRate) + "/tola)", nisab],
+        ["Zakat payable (2.5%)", zakat]
+      ];
+      var tbody = document.getElementById("zak-rows");
+      tbody.innerHTML = "";
+      rows.forEach(function (r) {
+        var tr = document.createElement("tr");
+        var td1 = document.createElement("td"); td1.textContent = r[0];
+        var td2 = document.createElement("td"); td2.textContent = fmtRs(r[1]);
+        tr.appendChild(td1); tr.appendChild(td2); tbody.appendChild(tr);
+      });
+      document.getElementById("zak-total").textContent = due
+        ? "Zakat due: " + fmtRs(zakat)
+        : "Zakat is not due — your net wealth is below the nisab.";
+      document.getElementById("zak-result").classList.add("show");
+      consumeUse("zakat");
+    });
+  }
+
+  /* ---------- Islamic (Hijri) date converter — uses the browser's Intl Islamic calendar ---------- */
+  function initHijriTool() {
+    var gBtn = document.getElementById("hij-g2h");
+    if (!gBtn) return;
+    var gInput = document.getElementById("hij-greg");
+    if (gInput && !gInput.value) gInput.value = new Date().toISOString().slice(0, 10);
+    function hijriParts(date) {
+      var parts = new Intl.DateTimeFormat("en-u-ca-islamic", { day: "numeric", month: "numeric", year: "numeric" }).formatToParts(date);
+      var o = {};
+      parts.forEach(function (p) { o[p.type] = p.value; });
+      return { d: parseInt(o.day, 10), m: parseInt(o.month, 10), y: parseInt(o.year, 10) };
+    }
+    function hijriLong(date) {
+      return new Intl.DateTimeFormat("en-u-ca-islamic", { day: "numeric", month: "long", year: "numeric" }).format(date);
+    }
+    function gregLong(date) {
+      return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(date);
+    }
+    gBtn.addEventListener("click", function () {
+      if (!checkAccess("hijri-date")) return;
+      var errEl = document.getElementById("hij-error");
+      if (!gInput.value) {
+        errEl.textContent = "Please pick a Gregorian date.";
+        errEl.classList.add("show");
+        return;
+      }
+      errEl.classList.remove("show");
+      var d = new Date(gInput.value + "T12:00:00");
+      document.getElementById("hij-g2h-output").textContent = hijriLong(d);
+      document.getElementById("hij-g2h-result").classList.add("show");
+      consumeUse("hijri-date");
+    });
+    document.getElementById("hij-h2g").addEventListener("click", function () {
+      if (!checkAccess("hijri-date")) return;
+      var errEl = document.getElementById("hij-error");
+      var td = parseInt(document.getElementById("hij-day").value, 10);
+      var tm = parseInt(document.getElementById("hij-month").value, 10);
+      var ty = parseInt(document.getElementById("hij-year").value, 10);
+      if (isNaN(td) || isNaN(tm) || isNaN(ty) || td < 1 || td > 30 || tm < 1 || tm > 12 || ty < 1) {
+        errEl.textContent = "Please enter a valid Hijri date (day 1-30, month 1-12).";
+        errEl.classList.add("show");
+        return;
+      }
+      errEl.classList.remove("show");
+      // Approximate the Gregorian date from the Islamic epoch, then refine with Intl until exact.
+      var days = Math.round((ty - 1) * 354.36707 + (tm - 1) * 29.53059 + (td - 1));
+      var date = new Date(Date.UTC(622, 6, 19) + days * 86400000);
+      for (var i = 0; i < 15; i++) {
+        var p = hijriParts(date);
+        var diff = Math.round((ty - p.y) * 354.36707 + (tm - p.m) * 29.53059 + (td - p.d));
+        if (diff === 0) break;
+        date = new Date(date.getTime() + diff * 86400000);
+      }
+      document.getElementById("hij-h2g-output").textContent = gregLong(date);
+      document.getElementById("hij-h2g-result").classList.add("show");
+      consumeUse("hijri-date");
+    });
+  }
+
+  /* ---------- Gold value calculator ---------- */
+  function initGoldTool() {
+    var btn = document.getElementById("gold-calc");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      if (!checkAccess("gold-calc")) return;
+      var rate = parseFloat(document.getElementById("gold-rate").value);
+      var weight = parseFloat(document.getElementById("gold-weight").value);
+      var unit = document.getElementById("gold-unit").value;
+      var errEl = document.getElementById("gold-error");
+      if (isNaN(rate) || rate <= 0) {
+        errEl.textContent = "Please enter today's gold rate per tola.";
+        errEl.classList.add("show");
+        return;
+      }
+      if (isNaN(weight) || weight <= 0) {
+        errEl.textContent = "Please enter the weight of your gold.";
+        errEl.classList.add("show");
+        return;
+      }
+      errEl.classList.remove("show");
+      var GRAMS_PER_TOLA = 11.664;
+      var tola = unit === "tola" ? weight : weight / GRAMS_PER_TOLA;
+      var grams = tola * GRAMS_PER_TOLA;
+      var value = rate * tola;
+      var rows = [
+        ["Rate per tola (entered by you)", rate],
+        ["Weight", null],
+        ["Total value", value]
+      ];
+      var tbody = document.getElementById("gold-rows");
+      tbody.innerHTML = "";
+      rows.forEach(function (r) {
+        var tr = document.createElement("tr");
+        var td1 = document.createElement("td"); td1.textContent = r[0];
+        var td2 = document.createElement("td");
+        td2.textContent = r[1] === null
+          ? tola.toFixed(3) + " tola (" + grams.toFixed(2) + " grams)"
+          : fmtRs(r[1]);
+        tr.appendChild(td1); tr.appendChild(td2); tbody.appendChild(tr);
+      });
+      document.getElementById("gold-total").textContent = "Gold value: " + fmtRs(value);
+      document.getElementById("gold-result").classList.add("show");
+      consumeUse("gold-calc");
+    });
+  }
   /* ---------- init ---------- */
   function injectModals() {
     if (document.getElementById("at-upgrade-modal")) return;
@@ -803,6 +1100,11 @@
     initImgTool();
     initHashtagTool();
     initUtmTool();
+    initBijliTool();
+    initTaxTool();
+    initZakatTool();
+    initHijriTool();
+    initGoldTool();
   });
 
   /* expose for inline handlers / testing */

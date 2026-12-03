@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Islamic Date Converter — Gregorian to Hijri &amp; Back | Areesha Tools</title>
+  <meta name="description" content="Free Islamic date converter: convert any Gregorian date to Hijri, or a Hijri date back to Gregorian, instantly in your browser. No sign-up.">
+  <meta property="og:title" content="Islamic Date Converter — Gregorian ↔ Hijri">
+  <meta property="og:description" content="Find today's Hijri date or convert any date between the Gregorian and Islamic calendars instantly.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Analytics (GA4) + Search Console verification -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K81MPGC44S"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-K81MPGC44S');
+  </script>
+  <meta name="google-site-verification" content="gTidCK6E6XlKqxOt1cxfpQYQI1GFnkEE0i9ZMda_iMc">
+  <link rel="canonical" href="https://areesha-tools.vercel.app/islamic-date-converter.html">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <meta property="og:url" content="https://areesha-tools.vercel.app/islamic-date-converter.html">
+  <meta property="og:image" content="https://areesha-tools.vercel.app/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://areesha-tools.vercel.app/og-image.png">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">A</span> Areesha Tools</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="whatsapp-link-generator.html">WhatsApp Tool</a>
+      <a href="seo-checker.html">SEO Checker</a>
+      <a href="qr-generator.html">QR Generator</a>
+      <a href="index.html#tools">All Tools</a>
+      <a href="pricing.html">Pricing</a>
+      <span class="pro-badge" id="at-pro-badge"></span>
+      <button class="btn small" id="at-unlock-link" type="button">Unlock Pro</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero reveal in">
+    <div class="container">
+  <p class="crumb"><a href="index.html">Home</a> › Islamic Date Converter</p>
+      <span class="eyebrow">Free tool</span>
+  <h1>Islamic Date Converter</h1>
+  <p class="lead">Convert dates between the Gregorian and Hijri (Islamic) calendars — both directions, instantly.</p>
+    </div>
+  </section>
+  <div class="container">
+
+  <section class="toolbox" aria-label="Islamic date converter tool">
+    <h2>Gregorian to Hijri</h2>
+    <div class="field">
+      <label for="hij-greg">Gregorian date</label>
+      <input type="date" id="hij-greg">
+    </div>
+    <button class="btn" id="hij-g2h" type="button">Convert to Hijri</button>
+    <div class="result" id="hij-g2h-result">
+      <p class="link-output" id="hij-g2h-output"></p>
+    </div>
+
+    <h2 style="margin-top:34px;">Hijri to Gregorian</h2>
+    <div class="field">
+      <label for="hij-day">Day</label>
+      <input type="number" id="hij-day" placeholder="e.g. 1" min="1" max="30" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label for="hij-month">Month</label>
+      <select id="hij-month">
+        <option value="1">1 — Muharram</option>
+        <option value="2">2 — Safar</option>
+        <option value="3">3 — Rabi' al-awwal</option>
+        <option value="4">4 — Rabi' al-thani</option>
+        <option value="5">5 — Jumada al-awwal</option>
+        <option value="6">6 — Jumada al-akhirah</option>
+        <option value="7">7 — Rajab</option>
+        <option value="8">8 — Sha'ban</option>
+        <option value="9">9 — Ramadan</option>
+        <option value="10">10 — Shawwal</option>
+        <option value="11">11 — Dhu al-Qa'dah</option>
+        <option value="12">12 — Dhu al-Hijjah</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="hij-year">Year (AH)</label>
+      <input type="number" id="hij-year" placeholder="e.g. 1447" min="1" inputmode="numeric">
+    </div>
+    <button class="btn" id="hij-h2g" type="button">Convert to Gregorian</button>
+    <p class="error" id="hij-error" role="alert"></p>
+    <div class="result" id="hij-h2g-result">
+      <p class="link-output" id="hij-h2g-output"></p>
+    </div>
+    <p class="hint" style="margin-top:14px;">Conversion uses the Islamic calendar built into your browser. Religious dates announced by moon sighting can differ by a day.</p>
+    <p class="usage-note" data-usage-note="hijri-date"></p>
+  </section>
+
+  <article class="article">
+    <h2>What Is an Islamic Date Converter?</h2>
+    <p>An Islamic date converter translates dates between the Gregorian calendar (the January–December calendar used in daily life) and the Hijri calendar, which begins from the Hijra of the Prophet Muhammad ﷺ and is used for Islamic months and occasions. The Hijri year has 12 lunar months and about 354 days, so Hijri dates move roughly 11 days earlier each Gregorian year — Ramadan, for example, slowly travels through all the seasons. This converter handles both directions using the Islamic calendar built into your browser, with nothing sent to a server.</p>
+
+    <h2>The 12 Hijri Months</h2>
+    <p>The months are Muharram, Safar, Rabi' al-awwal, Rabi' al-thani, Jumada al-awwal, Jumada al-akhirah, Rajab, Sha'ban, Ramadan, Shawwal, Dhu al-Qa'dah and Dhu al-Hijjah. Four of them — Muharram, Rajab, Dhu al-Qa'dah and Dhu al-Hijjah — are the sacred months. Each month has 29 or 30 days, decided traditionally by the sighting of the new moon.</p>
+
+    <h2>How to Use This Converter</h2>
+    <ol>
+      <li><strong>Gregorian to Hijri:</strong> pick any date — a birthday, a wedding date, a document date — and click <strong>Convert to Hijri</strong>.</li>
+      <li><strong>Hijri to Gregorian:</strong> enter the day, month and Hijri year, then click <strong>Convert to Gregorian</strong> to find the matching English date.</li>
+      <li><strong>Planning ahead:</strong> convert next Ramadan or Eid dates in advance to plan leave, business hours and family events — then confirm the final dates with the official moon-sighting announcements.</li>
+    </ol>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Why can the converted date differ by one day?</summary>
+        <p>Islamic months begin with the sighting of the moon, which depends on weather and location. Calendar calculations — including the one in your browser — can therefore differ by a day from the dates announced by Pakistan's Ruet-e-Hilal Committee.</p>
+      </details>
+      <details>
+        <summary>What is today's Hijri date?</summary>
+        <p>The Gregorian box above is pre-filled with today's date — just click "Convert to Hijri" and you will see today's Islamic date.</p>
+      </details>
+      <details>
+        <summary>How many days are in a Hijri year?</summary>
+        <p>354 days in a normal year and 355 in a leap year — about 11 days shorter than the Gregorian year, which is why Islamic months shift through the seasons over a 33-year cycle.</p>
+      </details>
+    </div>
+  </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Areesha Tools</h4>
+        <p>Free online tools for Pakistani businesses — by Areesha Fatima.</p>
+        <p>WhatsApp: <a href="https://wa.me/923214930875">0321 4930875</a></p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="whatsapp-link-generator.html">WhatsApp Link Generator</a></li>
+          <li><a href="seo-checker.html">Website SEO Checker</a></li>
+          <li><a href="qr-generator.html">QR Code Generator</a></li>
+          <li><a href="invoice-generator.html">Invoice Generator</a></li>
+          <li><a href="review-link-generator.html">Google Review Link Generator</a></li>
+          <li><a href="ad-headline-generator.html">Ad Headline Generator</a></li>
+          <li><a href="image-compressor.html">Image Compressor</a></li>
+          <li><a href="hashtag-generator.html">Hashtag Generator</a></li>
+          <li><a href="utm-builder.html">UTM Link Builder</a></li>
+          <li><a href="bijli-bill-calculator.html">Bijli Bill Calculator</a></li>
+          <li><a href="income-tax-calculator.html">Income Tax Calculator</a></li>
+          <li><a href="zakat-calculator.html">Zakat Calculator</a></li>
+          <li><a href="islamic-date-converter.html">Islamic Date Converter</a></li>
+          <li><a href="gold-calculator.html">Gold Value Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">© 2026 Areesha Tools by Areesha Fatima. Made for Pakistani businesses.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
